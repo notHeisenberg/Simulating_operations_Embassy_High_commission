@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="720.0" prefWidth="960.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group14.embassysystem.Security_supervisor.SecurityMessagesController">
+    <children>
+        <VBox spacing="12.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="20.0">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                    <children>
+                        <Label style="-fx-font-size: 23px; -fx-font-weight: bold;" text="Security Incident Messages" />
+                        <Button mnemonicParsing="false" onAction="#handleBackToDashboard" text="Back to Dashboard" />
+                    </children>
+                </HBox>
+                <Label text="Select a Finance Officer or Security Guard to review messages and send a security response." />
+
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Available Contacts" />
+                <TableView fx:id="contactTableView" prefHeight="175.0">
+                    <columns>
+                        <TableColumn fx:id="contactIdColumn" prefWidth="165.0" text="User ID" />
+                        <TableColumn fx:id="usernameColumn" prefWidth="320.0" text="Username" />
+                        <TableColumn fx:id="contactRoleColumn" prefWidth="270.0" text="Role" />
+                    </columns>
+                </TableView>
+
+                <Label fx:id="selectedContactLabel" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Select a contact to view the message history." />
+                <ListView fx:id="messageHistoryListView" prefHeight="260.0" />
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <TextField fx:id="messageTextField" onAction="#handleSendMessage" prefWidth="660.0" promptText="Write a response to the selected contact" />
+                        <Button mnemonicParsing="false" onAction="#handleSendMessage" prefWidth="110.0" text="Send" />
+                    </children>
+                </HBox>
+                <Label fx:id="messageStatusLabel" style="-fx-font-weight: bold;" />
+            </children>
+            <padding>
+                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+            </padding>
+        </VBox>
+    </children>
+</AnchorPane>

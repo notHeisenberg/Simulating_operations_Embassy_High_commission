@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="440.0" prefWidth="720.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group14.embassysystem.Finance_Officer.FinanceOfficerDashboardController">
+    <children>
+        <VBox alignment="CENTER" spacing="18.0" AnchorPane.bottomAnchor="35.0" AnchorPane.leftAnchor="90.0" AnchorPane.rightAnchor="90.0" AnchorPane.topAnchor="35.0">
+            <children>
+                <Label style="-fx-font-size: 24px; -fx-font-weight: bold;" text="Finance Officer Dashboard" />
+                <Label text="You have signed in successfully." />
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Available goals" />
+                <Button mnemonicParsing="false" onAction="#handleBudgetManagement" prefWidth="260.0" text="1. Budget Management" />
+                <Button mnemonicParsing="false" onAction="#handleFinancialReporting" prefWidth="260.0" text="2. Financial Reporting" />
+                <Button mnemonicParsing="false" onAction="#handleTravelExpenses" prefWidth="260.0" text="3. Manage Travelling Expenses" />
+                <Button mnemonicParsing="false" onAction="#handleLogout" prefWidth="160.0" text="Logout" />
+            </children>
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+        </VBox>
+    </children>
+</AnchorPane>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="760.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group14.embassysystem.Security_supervisor.VehicleSecurityController">
+    <children>
+        <VBox spacing="14.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="20.0">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                    <children>
+                        <Label style="-fx-font-size: 23px; -fx-font-weight: bold;" text="Manage Vehicle Security" />
+                        <Button mnemonicParsing="false" onAction="#handleBackToDashboard" text="Back to Dashboard" />
+                    </children>
+                </HBox>
+                <Label text="Assign a registered vehicle and driver, record the entry time and checking guard, then verify authorization." wrapText="true" />
+
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="1. Vehicle Information" />
+                <GridPane hgap="12.0" vgap="12.0">
+                    <children>
+                        <Label text="Vehicle Registration ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="registrationIdComboBox" prefWidth="180.0" promptText="Select registration" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label text="Vehicle Type:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="vehicleTypeComboBox" prefWidth="180.0" promptText="Select type" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                        <Label text="Driver ID:" GridPane.columnIndex="4" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="driverComboBox" prefWidth="195.0" promptText="Select driver" GridPane.columnIndex="5" GridPane.rowIndex="0" />
+                    </children>
+                    <padding>
+                        <Insets bottom="4.0" top="4.0" />
+                    </padding>
+                </GridPane>
+                <HBox spacing="10.0">
+                    <children>
+                        <Button mnemonicParsing="false" onAction="#handleAssignVehicleSecurity" text="Assign Vehicle Security" />
+                        <Button mnemonicParsing="false" onAction="#handleClearForm" text="Clear Form" />
+                    </children>
+                </HBox>
+                <Label fx:id="vehicleAssignmentStatusLabel" style="-fx-font-weight: bold;" wrapText="true" />
+
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="2. Vehicle Entry Time" />
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="Put Entry Time:" />
+                        <ComboBox fx:id="entryTimeComboBox" prefWidth="150.0" promptText="Select time" />
+                        <Button mnemonicParsing="false" onAction="#handleRecordEntryTime" text="Record Entry Time" />
+                        <Label fx:id="entryTimeStatusLabel" wrapText="true" />
+                    </children>
+                </HBox>
+
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="3. Vehicle Checked By" />
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="Security Guard ID:" />
+                        <ComboBox fx:id="checkedByGuardComboBox" prefWidth="190.0" promptText="Select guard" />
+                        <Button mnemonicParsing="false" onAction="#handleRecordCheckedBy" text="Record Checking Guard" />
+                        <Label fx:id="checkedByStatusLabel" wrapText="true" />
+                    </children>
+                </HBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <children>
+                        <Button mnemonicParsing="false" onAction="#handleVerifyAuthorization" text="Verify Vehicle Authorization" />
+                        <Label fx:id="authorizationStatusLabel" style="-fx-font-size: 15px; -fx-font-weight: bold;" wrapText="true" />
+                    </children>
+                </HBox>
+
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Vehicle Security Records" />
+                <TableView fx:id="vehicleSecurityTableView" prefHeight="190.0">
+                    <columns>
+                        <TableColumn fx:id="registrationIdColumn" prefWidth="155.0" text="Registration ID" />
+                        <TableColumn fx:id="vehicleTypeColumn" prefWidth="160.0" text="Vehicle Type" />
+                        <TableColumn fx:id="driverColumn" prefWidth="190.0" text="Driver" />
+                        <TableColumn fx:id="entryTimeColumn" prefWidth="130.0" text="Entry Time" />
+                        <TableColumn fx:id="checkedByColumn" prefWidth="150.0" text="Checked By" />
+                        <TableColumn fx:id="authorizationColumn" prefWidth="190.0" text="Authorization" />
+                    </columns>
+                </TableView>
+            </children>
+            <padding>
+                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+            </padding>
+        </VBox>
+    </children>
+</AnchorPane>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="620.0" prefWidth="1040.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group14.embassysystem.Finance_Officer.TravelExpenseController">
+    <children>
+        <VBox spacing="14.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="20.0">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                    <children>
+                        <Label style="-fx-font-size: 23px; -fx-font-weight: bold;" text="Record Travelling Expenses" />
+                        <Button mnemonicParsing="false" onAction="#handleBackToDashboard" text="Back to Dashboard" />
+                    </children>
+                </HBox>
+                <Label text="Plane costs $10,000, Ship costs $20,000, and each supply costs $1,000." />
+
+                <GridPane hgap="12.0" vgap="14.0">
+                    <children>
+                        <Label text="Approved spending budget:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="approvedBudgetTextField" promptText="e.g., 50000" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label text="Travel vehicle:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="vehicleComboBox" onAction="#handleVehicleSelection" prefWidth="220.0" promptText="Select Plane or Ship" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="Total supplies:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextField fx:id="supplyCountTextField" promptText="e.g., 5" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    </children>
+                    <padding>
+                        <Insets bottom="5.0" top="5.0" />
+                    </padding>
+                </GridPane>
+
+                <Label fx:id="vehicleCostLabel" text="Select a vehicle to view its travel cost." />
+                <HBox spacing="10.0">
+                    <children>
+                        <Button mnemonicParsing="false" onAction="#handleCalculateTotalExpenses" text="Calculate Total Expenses" />
+                        <Button mnemonicParsing="false" onAction="#handleClear" text="Clear" />
+                    </children>
+                </HBox>
+                <Label fx:id="calculationLabel" style="-fx-font-weight: bold;" wrapText="true" />
+                <Label fx:id="approvalStatusLabel" style="-fx-font-size: 15px; -fx-font-weight: bold;" wrapText="true" />
+
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Calculated Travel Expense" />
+                <TableView fx:id="travelExpenseTableView" prefHeight="170.0">
+                    <columns>
+                        <TableColumn fx:id="approvedBudgetColumn" prefWidth="155.0" text="Approved Budget" />
+                        <TableColumn fx:id="vehicleColumn" prefWidth="115.0" text="Vehicle" />
+                        <TableColumn fx:id="supplyCountColumn" prefWidth="105.0" text="Supplies" />
+                        <TableColumn fx:id="travelCostColumn" prefWidth="125.0" text="Travel Cost" />
+                        <TableColumn fx:id="supplyCostColumn" prefWidth="125.0" text="Supply Cost" />
+                        <TableColumn fx:id="totalExpenseColumn" prefWidth="135.0" text="Total Expenses" />
+                        <TableColumn fx:id="decisionColumn" prefWidth="175.0" text="Decision" />
+                    </columns>
+                </TableView>
+            </children>
+            <padding>
+                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+            </padding>
+        </VBox>
+    </children>
+</AnchorPane>
